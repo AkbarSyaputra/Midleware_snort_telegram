@@ -1,0 +1,44 @@
+# =============================================================
+# LOCAL RULES — Snort IDS
+# Target Server: 192.168.175.10
+# =============================================================
+
+# =========================
+# ICMP (PING DETECTION)
+# =========================
+alert icmp any any -> 192.168.175.10 any (msg:"ICMP PING DETECTED (Recon activity)"; sid:1000001; rev:1)
+
+# =========================
+# PORT SCANNING (NMAP SYN SCAN)
+# =========================
+alert tcp any any -> 192.168.175.10 any (msg:"PORT SCAN DETECTED (SYN scan)"; flags:S; detection_filter:track by_src, count 20, seconds 5; sid:1000002; rev:2; )
+
+# =========================
+# SSH BRUTE FORCE (PORT 2202)
+# =========================
+alert tcp any any -> 192.168.175.10 2202 (msg:"SSH BRUTE FORCE DETECTED"; detection_filter:track by_src, count 5, seconds 60; sid:1000003; rev:1;)
+
+# =========================
+# SQL INJECTION
+# =========================
+alert tcp any any -> 192.168.175.10 80 (msg:"SQL INJECTION DETECTED (CWE-89)"; content:" ' OR 1=1"; nocase; sid:1000004; rev:2;)
+
+# =========================
+# XSS (Cross Site Scripting)
+# =========================
+alert tcp any any -> 192.168.175.10 80 (msg:"XSS DETECTED (CWE-79)"; content:"<script>"; nocase; sid:1000005; rev:2;)
+
+# =========================
+# ICMP FLOOD (DDoS behavior)
+# =========================
+alert icmp any any -> 192.168.175.10 any (msg:"ICMP FLOOD DETECTED (DoS behavior)"; detection_filter:track by_src, count 50, seconds 1; sid:1000006; rev:1;)
+
+# =========================
+# PATH TRAVERSAL (CVE-2021-41773)
+# =========================
+alert tcp any any -> 192.168.175.10 80 (msg:"PATH TRAVERSAL DETECTED (CVE-2021-41773)"; content:"../"; sid:1000007; rev:2;)
+
+# =========================
+# FTP BRUTE FORCE
+# =========================
+alert tcp any any -> 192.168.175.10 21 (msg:"FTP BRUTE FORCE DETECTED"; detection_filter:track by_src, count 5, seconds 60; sid:1000008; rev:1;)

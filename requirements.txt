@@ -1,0 +1,25 @@
+# ============================================================
+# IDS Snort → Telegram Alert (Lightweight Stack)
+# ============================================================
+
+# --- Core Framework ---
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+
+# --- Settings ---
+pydantic==2.11.1
+pydantic-settings==2.9.1
+python-dotenv==1.1.0
+
+# --- Async HTTP (Telegram API) ---
+httpx==0.28.1
+
+# --- Async File Watching ---
+aiofiles==24.1.0
+watchdog==6.0.0
+
+# --- Logging ---
+loguru==0.7.3
+
+# --- Performance ---
+orjson==3.10.16
